@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>يا مال العز - أبطال الأرقام (Numbers 1 - 10)</title>
+  <style>
+    :root {
+      --green-dark: #0b2e1d;
+      --green-mid: #164a2f;
+      --gold: #d4af37;
+      --gold-light: #f3d678;
+      --sand: #c2b280;
+      --olive: #4b5320;
+      --text: #ffffff;
+    }
+    * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.16), transparent 40%),
+        repeating-linear-gradient(45deg, rgba(75, 83, 32, 0.25) 0 18px, rgba(11, 46, 29, 0.45) 18px 36px),
+        linear-gradient(160deg, var(--green-dark), #071d12);
+      padding: 20px;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: rgba(8, 28, 18, 0.85);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    }
+    header {
+      text-align: center;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .badge-top {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 6px 0;
+      color: var(--gold-light);
+      font-size: 1.9rem;
+    }
+    .subtitle { color: #d8e6dc; margin: 0; }
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: rgba(22, 74, 47, 0.55);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+    .modes { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    button:hover { transform: translateY(-1px); opacity: 0.95; }
+    .mode-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+    }
+    .mode-btn.active {
+      background: linear-gradient(135deg, var(--gold), #b38b1e);
+      color: #0b2e1d;
+    }
+    .stats { display: flex; gap: 16px; font-weight: bold; color: var(--gold-light); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(22, 74, 47, 0.75), rgba(10, 34, 22, 0.9));
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--gold-light); }
+    .num { font-size: 2.2rem; font-weight: bold; color: var(--gold-light); }
+    .word { font-size: 1.3rem; font-weight: bold; margin: 4px 0; direction: ltr; }
+    .ar-pron { font-size: 0.95rem; color: var(--sand); margin-bottom: 8px; }
+    .icons { font-size: 1.1rem; letter-spacing: 2px; min-height: 28px; }
+    .quiz-box {
+      text-align: center;
+      background: rgba(16, 52, 33, 0.7);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .opt-btn {
+      background: var(--green-mid);
+      color: #fff;
+      border: 1px solid var(--gold);
+      padding: 14px;
+      font-size: 1.15rem;
+    }
+    .feedback { margin-top: 16px; font-size: 1.1rem; font-weight: bold; min-height: 28px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-top">🇸🇦 يا مال العز • أبطال الأرقام</div>
+      <h1>Numbers 1 - 10 (الأرقام من ١ إلى ١٠)</h1>
+      <p class="subtitle">اضغط على أي بطاقة للاستماع إلى النطق الصحيح باللغة الإنجليزية</p>
+    </header>
+
+    <div class="hud">
+      <div class="modes">
+        <button class="mode-btn active" id="btn-learn" onclick="setMode('learn')">استعراض الأرقام</button>
+        <button class="mode-btn" id="btn-count" onclick="setMode('count')">تحدي العدّ</button>
+        <button class="mode-btn" id="btn-match" onclick="setMode('match')">طابق الكلمة</button>
+      </div>
+      <div class="stats">
+        <span>النقاط: <span id="score">0</span></span>
+        <span>الرتبة: <span id="rank">جندي مبتدئ</span></span>
+      </div>
+    </div>
+
+    <main id="stage"></main>
+  </div>
+
+  <script>
+    const numbersData = [
+      { n: 1, en: "One", ar: "ون" },
+      { n: 2, en: "Two", ar: "تو" },
+      { n: 3, en: "Three", ar: "ثري" },
+      { n: 4, en: "Four", ar: "فور" },
+      { n: 5, en: "Five", ar: "فايف" },
+      { n: 6, en: "Six", ar: "سكس" },
+      { n: 7, en: "Seven", ar: "سفن" },
+      { n: 8, en: "Eight", ar: "إيت" },
+      { n: 9, en: "Nine", ar: "ناين" },
+      { n: 10, en: "Ten", ar: "تن" }
+    ];
+
+    let score = 0;
+    let currentMode = "learn";
+    let currentQuestion = null;
+
+    function speakEnglish(text) {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = 0.9;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function updateRank() {
+      const rankEl = document.getElementById("rank");
+      if (score >= 80) rankEl.textContent = "وسام بطل الأرقام 🏅";
+      else if (score >= 40) rankEl.textContent = "قائد فصيل ⭐";
+      else if (score >= 20) rankEl.textContent = "مقاتل متقدم 🛡️";
+      else rankEl.textContent = "جندي مبتدئ";
+    }
+
+    function addScore(pts) {
+      score += pts;
+      document.getElementById("score").textContent = score;
+      updateRank();
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("btn-" + mode).classList.add("active");
+      render();
+    }
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function render() {
+      const stage = document.getElementById("stage");
+      if (currentMode === "learn") {
+        stage.innerHTML = `<div class="grid">${
+          numbersData.map(item => `
+            <div class="card" onclick="speakEnglish('${item.en}'); addScore(2);">
+              <div class="num">${item.n}</div>
+              <div class="word">${item.en}</div>
+              <div class="ar-pron">النطق: ${item.ar}</div>
+              <div class="icons">${"⭐".repeat(item.n)}</div>
+            </div>
+          `).join("")
+        }</div>`;
+        return;
+      }
+
+      const target = numbersData[Math.floor(Math.random() * numbersData.length)];
+      const choices = shuffle([target, ...shuffle(numbersData.filter(x => x.n !== target.n)).slice(0, 3)]);
+      currentQuestion = { target, choices };
+
+      if (currentMode === "count") {
+        stage.innerHTML = `
+          <div class="quiz-box">
+            <h2>كم عدد النجوم التالية بالإنجليزية؟</h2>
+            <div class="icons" style="font-size:1.8rem; margin:16px 0;">${"⭐".repeat(target.n)}</div>
+            <div class="options">
+              ${choices.map(c => `<button class="opt-btn" onclick="checkAnswer(${c.n}, '${c.en}')">${c.en}</button>`).join("")}
+            </div>
+            <div class="feedback" id="feedback"></div>
+          </div>`;
+      } else {
+        stage.innerHTML = `
+          <div class="quiz-box">
+            <h2>اختر الكلمة الإنجليزية للرقم: <span style="color:var(--gold-light); font-size:2rem;">${target.n}</span></h2>
+            <div class="options">
+              ${choices.map(c => `<button class="opt-btn" onclick="checkAnswer(${c.n}, '${c.en}')">${c.en}</button>`).join("")}
+            </div>
+            <div class="feedback" id="feedback"></div>
+          </div>`;
+      }
+    }
+
+    function checkAnswer(chosenNum, chosenWord) {
+      const fb = document.getElementById("feedback");
+      speakEnglish(chosenWord);
+      if (chosenNum === currentQuestion.target.n) {
+        addScore(10);
+        fb.style.color = "#86efac";
+        fb.textContent = `أحسنت! (${currentQuestion.target.en}) هي الإجابة الصحيحة.`;
+        setTimeout(render, 1100);
+      } else {
+        fb.style.color = "#fca5a5";
+        fb.textContent = "حاول مرة أخرى واستمع للنطق.";
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
